@@ -35,7 +35,7 @@ import pandas as pd
 
 
 TARGET_LINES = ["BING", "DING", "WU"]
-DEFAULT_SEGMENT_BASE = "freeze_count_segments"
+DEFAULT_SEGMENT_BASE = "PROCESS_DATA/step3_segments/freeze_count_segments"
 DEFAULT_THRESHOLDS = "0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.20,0.25,0.30,0.40,0.50"
 
 
@@ -260,7 +260,7 @@ def main():
     parser.add_argument("--segment-base", default=DEFAULT_SEGMENT_BASE, help="分段文件前缀，例如 freeze_count_segments")
     parser.add_argument("--thresholds", default=DEFAULT_THRESHOLDS, help="逗号分隔阈值列表")
     parser.add_argument("--min-abn-minutes", type=int, default=0, help="最小异常分钟数门槛，默认0")
-    parser.add_argument("--output-dir", default=".", help="输出目录")
+    parser.add_argument("--output-dir", default="PROCESS_DATA/step4_threshold_scan", help="输出目录")
     args = parser.parse_args()
 
     thresholds = parse_thresholds(args.thresholds)

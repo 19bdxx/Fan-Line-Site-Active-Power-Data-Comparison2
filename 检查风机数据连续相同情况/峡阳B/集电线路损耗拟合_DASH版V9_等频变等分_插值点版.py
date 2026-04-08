@@ -50,11 +50,14 @@ _ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 SCADA_DIR = os.path.join(_ROOT_DIR, "RAW_DATA")
 ANOMALY_FILE = os.path.join(_ROOT_DIR, "RAW_DATA", "联合重复值检测结果.xlsx")
 
-FIT_SUMMARY_CSV = os.path.join(_ROOT_DIR, "fit_model_summary.csv")
-FIT_SIGMA_BINS_CSV = os.path.join(_ROOT_DIR, "fit_model_sigma_bins.csv")
-FIT_LOW_LOOKUP_CSV = os.path.join(_ROOT_DIR, "fit_model_low_power_lookup.csv")
-FIT_HIGH_BINS_CSV = os.path.join(_ROOT_DIR, "fit_model_high_power_bins.csv")
-FIT_INTERP_POINTS_CSV = os.path.join(_ROOT_DIR, "fit_model_interp_points.csv")
+_STEP1_OUT_DIR = os.path.join(_ROOT_DIR, "PROCESS_DATA", "step1_fit_model")
+os.makedirs(_STEP1_OUT_DIR, exist_ok=True)
+
+FIT_SUMMARY_CSV = os.path.join(_STEP1_OUT_DIR, "fit_model_summary.csv")
+FIT_SIGMA_BINS_CSV = os.path.join(_STEP1_OUT_DIR, "fit_model_sigma_bins.csv")
+FIT_LOW_LOOKUP_CSV = os.path.join(_STEP1_OUT_DIR, "fit_model_low_power_lookup.csv")
+FIT_HIGH_BINS_CSV = os.path.join(_STEP1_OUT_DIR, "fit_model_high_power_bins.csv")
+FIT_INTERP_POINTS_CSV = os.path.join(_STEP1_OUT_DIR, "fit_model_interp_points.csv")
 
 
 # ============================================================

@@ -19,10 +19,10 @@ DEFAULT_LINE_FAN_COL = {
 }
 
 DEFAULT_INPUT_CSV = r"RAW_DATA\#7-1峡阳B_20240315-20241224_with_sum.csv"
-DEFAULT_SUMMARY_CSV = "fit_model_summary.csv"
-DEFAULT_SIGMA_CSV = "fit_model_sigma_bins.csv"
-DEFAULT_LOW_LOOKUP_CSV = "fit_model_low_power_lookup.csv"
-DEFAULT_INTERP_POINTS_CSV = "fit_model_interp_points.csv"
+DEFAULT_SUMMARY_CSV = "PROCESS_DATA/step1_fit_model/fit_model_summary.csv"
+DEFAULT_SIGMA_CSV = "PROCESS_DATA/step1_fit_model/fit_model_sigma_bins.csv"
+DEFAULT_LOW_LOOKUP_CSV = "PROCESS_DATA/step1_fit_model/fit_model_low_power_lookup.csv"
+DEFAULT_INTERP_POINTS_CSV = "PROCESS_DATA/step1_fit_model/fit_model_interp_points.csv"
 DEFAULT_REPEAT_INPUT_FILE = r"RAW_DATA\联合重复值检测结果.xlsx"
 FIXED_SCHEME = "B"
 
@@ -557,7 +557,7 @@ def main():
     parser.add_argument("--repeat-input-file", default=DEFAULT_REPEAT_INPUT_FILE, help="联合重复值检测结果.xlsx 路径")
     parser.add_argument("--sigma-csv", default=DEFAULT_SIGMA_CSV, help="兼容保留参数，当前版本不再使用")
     parser.add_argument("--low-lookup-csv", default=DEFAULT_LOW_LOOKUP_CSV, help="兼容保留参数，当前版本不再使用")
-    parser.add_argument("--output-dir", default=".", help="输出目录")
+    parser.add_argument("--output-dir", default="PROCESS_DATA/step2_anomaly_detail", help="输出目录")
     parser.add_argument("--line", default=None, help="仅检测某条线路，例如 BING / DING / WU")
     parser.add_argument("--custom-line", default=None, help="自定义线路编码")
     parser.add_argument("--ct-col", default=None, help="自定义 CT 列名")
