@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 
-DEFAULT_SEGMENT_BASE = "freeze_count_segments"
+DEFAULT_SEGMENT_BASE = "PROCESS_DATA/step3_segments/freeze_count_segments"
 DEFAULT_INPUT_CSV = r"RAW_DATA\#7-1峡阳B_20240315-20241224_with_sum.csv"
 
 LINE_THRESHOLDS = {
@@ -151,7 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description="基于分段阈值，生成 BING/DING/WU 异常时刻集合，并计算并集/交集")
     parser.add_argument("--segment-base", default=DEFAULT_SEGMENT_BASE, help="分段文件前缀，例如 freeze_count_segments")
     parser.add_argument("--input-csv", default=DEFAULT_INPUT_CSV, help="原始 with_sum CSV，用于统计总时刻数")
-    parser.add_argument("--output-dir", default=".", help="输出目录")
+    parser.add_argument("--output-dir", default="PROCESS_DATA/step5_station_result", help="输出目录")
     parser.add_argument("--min-abn-minutes", type=int, default=0, help="最小异常分钟数门槛，默认0")
     parser.add_argument("--bing-threshold", type=float, default=LINE_THRESHOLDS["BING"])
     parser.add_argument("--ding-threshold", type=float, default=LINE_THRESHOLDS["DING"])

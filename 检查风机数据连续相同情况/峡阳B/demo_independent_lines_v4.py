@@ -5,10 +5,10 @@ from pathlib import Path
 import pandas as pd
 
 INPUT_FILE = r"RAW_DATA\联合重复值检测结果.xlsx"
-ANOMALY_DETAIL_BASE = r"#7-1峡阳B_20240315-20241224_with_sum_scheme_B_anomaly_detail"
+ANOMALY_DETAIL_BASE = "PROCESS_DATA/step2_anomaly_detail/#7-1峡阳B_20240315-20241224_with_sum_scheme_B_anomaly_detail"
 
-SEGMENT_OUTPUT_BASE = "freeze_count_segments"
-DETAIL_OUTPUT_BASE = "freeze_count_segments_detail"
+SEGMENT_OUTPUT_BASE = "PROCESS_DATA/step3_segments/freeze_count_segments"
+DETAIL_OUTPUT_BASE = "PROCESS_DATA/step3_segments/freeze_count_segments_detail"
 
 TARGET_LINES = ["BING", "DING", "WU"]
 
@@ -358,6 +358,7 @@ def write_line_outputs(segment_df: pd.DataFrame, detail_df: pd.DataFrame, line_c
     seg_path = f"{segment_output_base}_{line_code}.csv"
     detail_path = f"{detail_output_base}_{line_code}.csv"
 
+    Path(seg_path).parent.mkdir(parents=True, exist_ok=True)
     segment_cols = [
         "分段ID", "开始时间", "结束时间", "持续时长(min)",
         "冻结风机数", "重复风机功率之和MW",
